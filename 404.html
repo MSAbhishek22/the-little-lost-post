@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Lost Post — 404 · Address missing</title>
+<meta name="description" content="A letter arrived at the wrong address. The Little Lost Post office will help you send it where it belongs.">
+<style>
+:root{
+  --paper:#f6efdd; --paper2:#efe4c9; --card:#fbf7ea;
+  --ink:#2e2118; --ink-soft:#4a3a2a;
+  --green:#1e4d3a; --green-deep:#143627;
+  --red:#b02318; --red-soft:#8f1a12;
+  --pencil:#6f6355;
+  --wall:#e9dcbc;
+  --shadow:0 2px 0 rgba(46,33,24,.9);
+  --focus:0 0 0 3px var(--paper),0 0 0 6px var(--red);
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(46,33,24,.05) 27px 28px),
+    var(--wall);
+  min-height:100vh; position:relative;
+}
+body::before{ /* red-pencil margin line */
+  content:""; position:fixed; top:0; bottom:0; left:clamp(10px,4vw,54px);
+  width:2px; background:rgba(176,35,24,.45); pointer-events:none;
+}
+body.night{ background:#22271f; color:var(--ink); }
+body.night::before{ background:rgba(255,120,100,.35); }
+#lampGlow{
+  position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .6s ease;
+  background:radial-gradient(ellipse 60% 42% at 50% 0%, rgba(255,196,86,.38), rgba(255,196,86,0) 70%);
+}
+body.night #lampGlow{ opacity:1; }
+a{ color:var(--green-deep); }
+a:hover{ color:var(--red-soft); }
+:focus{ outline:none; }
+:focus-visible{ outline:3px solid var(--red); outline-offset:2px; border-radius:2px; }
+button{ font:inherit; cursor:pointer; }
+.skip{
+  position:absolute; left:12px; top:-60px; z-index:60; background:var(--green); color:#fff;
+  padding:.6rem 1rem; border-radius:0 0 8px 8px; text-decoration:none; font-weight:bold;
+}
+.skip:focus{ top:0; color:#fff; }
+.wrap{ max-width:880px; margin:0 auto; padding:1rem clamp(.8rem,3vw,2rem) 3rem; position:relative; }
+
+/* ---------- masthead ---------- */
+header.mast{ text-align:center; padding:1.2rem 0 .4rem; }
+body.night header.mast{ color:#f3ead2; }
+.mast .branch{ letter-spacing:.18em; text-transform:uppercase; font-size:.78rem; color:var(--pencil); }
+body.night .mast .branch{ color:#cdbf9d; }
+.mast h1{
+  margin:.15em 0 .1em; font-size:clamp(2rem,6.5vw,3.4rem); line-height:1.02;
+  font-family:'Courier New',Courier,monospace; font-weight:700; letter-spacing:.01em;
+}
+.mast .tag{ font-style:italic; color:var(--ink-soft); margin:.2rem 0 0; }
+body.night .mast .tag{ color:#e6dcc0; }
+
+/* ---------- control bar ---------- */
+.bar{
+  display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; align-items:center;
+  margin:1rem auto .4rem; padding:.55rem .6rem;
+  background:var(--card); border:2px solid var(--ink); border-radius:10px; box-shadow:var(--shadow);
+}
+.bar .sep{ width:2px; align-self:stretch; background:rgba(46,33,24,.25); }
+.chip{
+  background:var(--paper2); border:2px solid var(--ink); border-radius:999px;
+  padding:.32rem .8rem; font-size:.92rem; font-weight:bold; color:var(--ink);
+  box-shadow:0 2px 0 rgba(46,33,24,.8);
+}
+.chip:hover{ transform:translateY(-1px); }
+.chip[aria-pressed="true"]{ background:var(--green); color:#fff; border-color:var(--green-deep); }
+.chip .st{ font-weight:normal; font-style:italic; font-size:.85em; }
+
+/* ---------- the letter ---------- */
+.letter{
+  position:relative; margin:1.1rem auto 0; background:var(--card);
+  border:2px solid var(--ink); border-radius:6px; box-shadow:6px 6px 0 rgba(46,33,24,.35);
+  padding:clamp(1rem,3.5vw,2rem);
+}
+.letter::after{ /* envelope flap line */
+  content:""; position:absolute; left:0; right:0; top:0; height:0;
+  border-top:3px double rgba(46,33,24,.35); border-radius:6px;
+}
+.formline{
+  display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  font-family:'Courier New',Courier,monospace; font-size:.85rem; letter-spacing:.08em;
+  text-transform:uppercase; border-bottom:2px solid var(--ink); padding-bottom:.45rem;
+}
+.formline .fno{ color:var(--red-soft); font-weight:700; }
+.numerals{
+  font-family:'Courier New',Courier,monospace; font-weight:700;
+  font-size:clamp(4.2rem,17vw,8.5rem); line-height:.95; text-align:center; margin:.35em 0 .05em;
+  color:var(--ink);
+}
+.numerals span{ display:inline-block; }
+.letter h2{ text-align:center; font-size:clamp(1.35rem,4vw,1.9rem); margin:.15em 0 .4em; }
+.happened{ text-align:center; max-width:34rem; margin:0 auto; color:var(--ink-soft); font-size:1.05rem; }
+.addrbox{
+  margin:1rem auto 0; max-width:36rem; border:2px dashed var(--pencil); border-radius:6px;
+  background:var(--paper); padding:.7rem .9rem;
+}
+.addrbox .lab{ font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--pencil); }
+.addrbox .addr{
+  font-family:'Courier New',Courier,monospace; font-weight:700; font-size:1.05rem;
+  word-break:break-all; margin-top:.2rem;
+}
+.flaprow{ text-align:center; margin-top:1rem; }
+.letterbody{
+  max-width:36rem; margin:1rem auto 0; border-top:1px solid rgba(46,33,24,.3); padding-top:.9rem;
+  font-size:1.02rem; line-height:1.55;
+}
+.stamp{
+  position:absolute; right:clamp(.6rem,3vw,1.6rem); top:clamp(3.2rem,10vw,4.6rem);
+  border:4px double var(--red); color:var(--red); border-radius:6px;
+  padding:.35rem .7rem; font-family:'Courier New',Courier,monospace; font-weight:700;
+  text-transform:uppercase; letter-spacing:.06em; text-align:center; font-size:clamp(.8rem,2.6vw,1.05rem);
+  transform:rotate(-8deg); background:rgba(246,239,221,.82);
+}
+.stamp.big{ display:none; }
+.stamp.big.on{ display:block; }
+.stamp.small{
+  position:static; display:inline-block; margin-top:.6rem; transform:rotate(-3deg);
+}
+.guess{
+  margin:1rem auto 0; max-width:36rem; background:#eef3e4; border:2px solid var(--green);
+  border-radius:8px; padding:.8rem 1rem; text-align:center;
+}
+.guess p{ margin:.1rem 0 .6rem; }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block; background:var(--green); color:#fff; border:2px solid var(--green-deep);
+  border-radius:8px; padding:.55rem 1.15rem; font-weight:bold; text-decoration:none;
+  box-shadow:0 3px 0 var(--green-deep);
+}
+.btn:hover{ background:#256149; color:#fff; transform:translateY(-1px); }
+.btn:active{ transform:translateY(1px); box-shadow:0 1px 0 var(--green-deep); }
+.btn.red{ background:var(--red); border-color:var(--red-soft); box-shadow:0 3px 0 var(--red-soft); }
+.btn.red:hover{ background:#c22b1f; }
+.btn.plain{ background:var(--paper2); color:var(--ink); border-color:var(--ink); box-shadow:0 3px 0 rgba(46,33,24,.8); }
+.btn.plain:hover{ background:#e7d9b8; color:var(--ink); }
+
+/* ---------- counter band ---------- */
+.counter{
+  margin:1.4rem auto 0; background:var(--green); color:#f6efdd; border-radius:12px;
+  border:2px solid var(--green-deep); box-shadow:6px 6px 0 rgba(20,54,39,.4);
+  padding:clamp(1rem,3vw,1.6rem);
+}
+.counter h2{ margin:.1em 0 .3em; font-size:1.45rem; text-align:center; }
+.counter .sub{ text-align:center; margin:0 auto .9rem; max-width:32rem; color:#e8dfc6; }
+.counter .row{ display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; align-items:center; }
+.bell{
+  font-size:1.05rem; background:#f6efdd; color:var(--ink); border:2px solid var(--ink);
+  border-radius:999px; padding:.55rem 1.2rem; font-weight:bold; box-shadow:0 3px 0 rgba(0,0,0,.55);
+}
+.bell:hover{ transform:rotate(-2deg); }
+.clerk{
+  margin:.9rem auto 0; max-width:34rem; background:var(--card); color:var(--ink);
+  border:2px solid var(--ink); border-radius:10px; padding:.7rem .95rem; position:relative;
+}
+.clerk::before{
+  content:""; position:absolute; top:-11px; left:50%; margin-left:-8px;
+  border:8px solid transparent; border-bottom-color:var(--ink); border-top:0;
+}
+.clerk .who{ font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--pencil); }
+.ticket{
+  display:none; margin:1rem auto 0; max-width:30rem; background:var(--paper); color:var(--ink);
+  border:2px dashed var(--ink); border-radius:8px; padding:.85rem 1rem; text-align:center;
+}
+.ticket.on{ display:block; }
+.ticket .tno{ font-family:'Courier New',Courier,monospace; font-weight:700; font-size:1.3rem; }
+.ticket .turl{ font-family:'Courier New',Courier,monospace; font-size:.85rem; word-break:break-all; color:var(--ink-soft); }
+.ticket .row{ margin-top:.6rem; }
+
+/* ---------- shelves ---------- */
+.shelves{
+  margin:1.4rem auto 0; background:var(--card); border:2px solid var(--ink); border-radius:12px;
+  box-shadow:6px 6px 0 rgba(46,33,24,.3); padding:clamp(1rem,3vw,1.6rem);
+}
+.shelves h2{ margin:.1em 0 .25em; font-size:1.45rem; text-align:center; }
+.shelves .sub{ text-align:center; color:var(--ink-soft); margin:0 auto .9rem; max-width:33rem; }
+.searchrow{ display:flex; gap:.55rem; justify-content:center; flex-wrap:wrap; }
+.searchrow input{
+  font:inherit; padding:.55rem .8rem; border:2px solid var(--ink); border-radius:8px;
+  background:#fff; color:var(--ink); min-width:min(19rem,80vw);
+}
+.results{ list-style:none; margin:.9rem auto 0; padding:0; max-width:34rem; }
+.results li{ margin:.45rem 0; }
+.results a{
+  display:block; background:var(--paper); border:2px solid var(--green); border-radius:8px;
+  padding:.55rem .9rem; font-weight:bold; text-decoration:none;
+}
+.results a:hover{ background:#eef3e4; }
+.results .none{
+  background:var(--paper); border:2px dashed var(--pencil); border-radius:8px;
+  padding:.6rem .9rem; color:var(--ink-soft);
+}
+.shelfprops{ display:flex; flex-wrap:wrap; gap:.55rem; justify-content:center; margin-top:1.1rem; }
+.prop{
+  background:var(--paper2); border:2px solid var(--ink); border-radius:10px;
+  padding:.5rem .75rem; font-size:.95rem; box-shadow:0 2px 0 rgba(46,33,24,.8);
+}
+.prop:hover{ transform:rotate(-1.5deg) translateY(-1px); }
+.prop svg{ vertical-align:-3px; margin-right:.35rem; }
+.proptag{
+  display:none; margin:.85rem auto 0; max-width:34rem; text-align:center; color:var(--ink-soft);
+  font-style:italic;
+}
+.proptag.on{ display:block; }
+.proptag a{ font-style:normal; font-weight:bold; }
+
+/* ---------- way home windows ---------- */
+.windows{ margin:1.4rem auto 0; text-align:center; }
+.windows h2{ font-size:1.45rem; margin:.2em 0 .6em; }
+body.night .windows h2{ color:#f3ead2; }
+.winrow{ display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; }
+.win{
+  flex:1 1 11rem; max-width:16rem; background:var(--card); border:2px solid var(--ink); border-radius:10px;
+  box-shadow:4px 4px 0 rgba(46,33,24,.3); padding:.9rem .8rem; text-decoration:none; color:var(--ink);
+}
+.win:hover{ transform:translateY(-2px); color:var(--ink); }
+.win .wno{
+  display:block; font-family:'Courier New',Courier,monospace; font-size:.78rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--red-soft); margin-bottom:.3rem;
+}
+.win .wname{ font-weight:bold; font-size:1.12rem; }
+.win .wnote{ display:block; font-size:.9rem; color:var(--ink-soft); margin-top:.25rem; }
+
+/* ---------- misc ---------- */
+.pencil{ font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive; color:var(--pencil); font-size:.95rem; }
+.note-l{ text-align:left; max-width:880px; margin:.8rem auto 0; padding-left:clamp(1.6rem,6vw,4rem); }
+.note-r{ text-align:right; margin:.4rem auto 0; }
+.drawer{
+  display:none; margin:1.3rem auto 0; max-width:36rem; background:#fdf3d8; color:var(--ink);
+  border:3px solid var(--ink); border-radius:8px; padding:1rem 1.1rem; box-shadow:5px 5px 0 rgba(46,33,24,.35);
+}
+.drawer.on{ display:block; }
+.drawer h2{ margin:.1em 0 .35em; font-size:1.2rem; }
+.offline{
+  display:none; margin:1rem auto 0; max-width:36rem; text-align:center;
+  border:3px double var(--red); color:var(--red-soft); background:rgba(246,239,221,.92);
+  border-radius:8px; padding:.6rem .9rem; font-weight:bold;
+}
+.offline.on{ display:block; }
+.official-note{
+  display:none; margin:1rem auto 0; max-width:36rem; background:#fff; border:2px solid var(--ink);
+  padding:.8rem 1rem; border-radius:6px;
+}
+body.official .official-note{ display:block; }
+body.official .fun{ display:none !important; }
+body.official .letter{ box-shadow:none; }
+body.official *{ animation:none !important; transition:none !important; }
+footer.sign{
+  margin:2.2rem auto 0; text-align:center; background:var(--green); color:#f6efdd;
+  border-radius:12px; border:2px solid var(--green-deep); padding:1.1rem 1rem .9rem;
+}
+footer.sign .big{
+  font-family:'Courier New',Courier,monospace; font-weight:700; letter-spacing:.06em;
+  font-size:clamp(1.5rem,6vw,2.6rem); text-transform:uppercase; margin:0;
+}
+footer.sign p{ color:#e8dfc6; margin:.45rem 0 0; }
+.live{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- motion ---------- */
+@keyframes drop{ 0%{ transform:translateY(-46px); opacity:0; } 60%{ transform:translateY(3px); opacity:1; } 100%{ transform:translateY(0); opacity:1; } }
+.numerals span{ animation:drop .45s cubic-bezier(.2,1.4,.4,1) both; }
+.numerals span:nth-child(2){ animation-delay:.13s; }
+.numerals span:nth-child(3){ animation-delay:.26s; }
+@keyframes stampIn{ 0%{ transform:scale(2.4) rotate(-22deg); opacity:0; } 70%{ transform:scale(.94) rotate(-7deg); opacity:1; } 100%{ transform:scale(1) rotate(-8deg); opacity:1; } }
+.stamp.big.on{ animation:stampIn .28s ease-out both; }
+@keyframes shake{ 0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-3px); } 75%{ transform:translateX(3px); } }
+.letter.shake{ animation:shake .25s ease-in-out 1; }
+@keyframes printout{ from{ transform:translateY(-10px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+.ticket.on{ animation:printout .3s ease-out both; }
+button, a, .prop, .win{ transition:transform .15s ease, background-color .15s ease; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
+@media print{
+  body{ background:#fff; } body::before, #lampGlow{ display:none; }
+  .bar, .counter .row, .flaprow, .shelfprops, .searchrow, .skip{ display:none !important; }
+  .letter, .counter, .shelves, footer.sign{ box-shadow:none; }
+  .counter, footer.sign{ background:#fff; color:#000; border-color:#000; }
+  .counter .sub, footer.sign p{ color:#333; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#wayhome" data-i18n="skip">Skip to the way home</a>
+<div id="lampGlow" aria-hidden="true"></div>
+<div class="wrap">
+
+<header class="mast">
+  <p class="branch" data-i18n="branch">Clover Lane Branch · Est. 1995 · Open all hours</p>
+  <h1 data-i18n="masthead">The Little Lost Post</h1>
+  <p class="tag" data-i18n="tagline">We look after letters — and visitors — that arrive at the wrong address.</p>
+</header>
+
+<nav class="bar no-print" aria-label="Post office controls">
+  <button type="button" class="chip" id="langBtn" aria-pressed="false">हिंदी <span class="st" data-i18n="langBtnNote">/ switch language</span></button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="chip" id="soundBtn" aria-pressed="false"><span data-i18n="soundLabel">Sound</span>: <span class="st" id="soundState" data-i18n="soundOff">OFF</span></button>
+  <button type="button" class="chip" id="lampBtn" aria-pressed="false"><span data-i18n="lampLabel">Lamp</span>: <span class="st" id="lampState" data-i18n="lampDay">Day shift</span></button>
+  <button type="button" class="chip" id="officialBtn" aria-pressed="false" data-i18n="officialLabel">Official mode</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="chip" id="printBtn" data-i18n="printLink">Print this form</button>
+</nav>
+
+<p class="pencil note-l fun" data-i18n="pencil1">— every letter is checked twice. yours was checked three times. still lost. sorry.</p>
+
+<main>
+<section class="letter" id="letterCard" aria-labelledby="lostH">
+  <div class="formline">
+    <span class="fno" data-i18n="formLabel">Form 404 · Report of one lost letter</span>
+    <span data-i18n="formDept">Dept. of Undelivered Things</span>
+  </div>
+  <p class="numerals" aria-hidden="true"><span>4</span><span>0</span><span>4</span></p>
+  <h2 id="lostH" data-i18n="h1">This letter came to the wrong address.</h2>
+  <p class="happened" data-i18n="happened">The page you asked for is not at this address. It may have moved, been renamed, or never lived here at all. Nothing is broken — the letter is simply lost, and finding lost things is our whole job.</p>
+
+  <div class="addrbox">
+    <span class="lab" data-i18n="addrLabel">Address written on the envelope</span>
+    <div class="addr" id="addrOut">/…</div>
+  </div>
+
+  <div class="stamp big" id="bigStamp" role="img" aria-label="Stamped: found, return to sender"><span data-i18n="stampText">Found — Return to Sender</span></div>
+
+  <div class="flaprow fun">
+    <button type="button" class="btn plain" id="flapBtn" aria-expanded="false" data-i18n="flapBtn">Lift the envelope flap</button>
+  </div>
+  <div class="letterbody" id="letterBody" hidden>
+    <p data-i18n="letterBody">Dear visitor, you followed a link and it brought you here instead. That happens to the best letters. Below, our counter staff will help you work out where this letter was really going — and the windows at the bottom will take you home. Keep the ticket. Everyone likes the ticket.</p>
+    <span class="stamp small" data-i18n="stampSmall">Checked · No such address</span>
+  </div>
+
+  <div class="guess" id="guessBox" hidden>
+    <p><strong data-i18n="guessTitle">Our best guess:</strong> <span id="guessText"></span></p>
+    <a class="btn red" id="guessLink" href="/" data-i18n="guessBtn">Deliver it there</a>
+  </div>
+
+  <div class="official-note">
+    <p><strong>404 — Page not found.</strong> <span data-i18n="officialText">The address you entered does not exist on this site. Use the search below or the links at the bottom of this page to continue.</span></p>
+  </div>
+</section>
+
+<p class="pencil note-r fun" data-i18n="pencil2">staff note: the back drawer opens with ↑ ↑ ↓ ↓ ← → ← → B A. do not tell the pigeons.</p>
+
+<section class="counter fun" aria-labelledby="counterH">
+  <h2 id="counterH" data-i18n="counterTitle">At the counter</h2>
+  <p class="sub" data-i18n="counterSub">Take a ticket, ring the bell, and our clerk will point you the right way.</p>
+  <div class="row">
+    <button type="button" class="btn" id="ticketBtn" data-i18n="ticketBtn">Take a ticket</button>
+    <button type="button" class="bell" id="bellBtn" aria-label="Ring the counter bell"><span aria-hidden="true">🔔</span> <span data-i18n="bellBtn">Ring the bell</span></button>
+  </div>
+  <div class="clerk" role="note">
+    <span class="who" data-i18n="clerkWho">The clerk says</span>
+    <p id="clerkText" style="margin:.25rem 0 0" data-i18n="clerkDefault">Morning. Lost a letter? Tell the shelves what you were looking for, or take a ticket and I will sort you out.</p>
+  </div>
+  <div class="ticket" id="ticketBox">
+    <div data-i18n="ticketTitle">Your claim ticket</div>
+    <div class="tno" id="ticketNo">№ 000</div>
+    <div class="turl" id="ticketUrl"></div>
+    <div class="row">
+      <button type="button" class="btn red" id="claimBtn" data-i18n="claimBtn">Claim your way home</button>
+      <a class="btn" id="claimHome" href="/" hidden data-i18n="claimDone">Take me home</a>
+    </div>
+  </div>
+</section>
+
+<section class="shelves" aria-labelledby="shelfH">
+  <h2 id="shelfH" data-i18n="searchTitle">Search the shelves</h2>
+  <p class="sub" data-i18n="searchSub">Type what you were looking for. We will check every shelf and label what we find.</p>
+  <form class="searchrow" id="searchForm" role="search">
+    <label class="live" for="searchInput" data-i18n="searchLabel">What were you looking for?</label>
+    <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Try: prices, help, blog…" autocomplete="off">
+    <button type="submit" class="btn" data-i18n="searchBtn">Check the shelves</button>
+  </form>
+  <ul class="results" id="results" aria-live="off"></ul>
+  <div class="shelfprops fun" role="group" aria-label="Lost property shelf">
+    <button type="button" class="prop" data-prop="umbrella"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z M11 11h2v6a3 3 0 0 1-6 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="item_umbrella">One umbrella</span></button>
+    <button type="button" class="prop" data-prop="shoe"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c4 0 6-1 8-3l2 2c2 1 6 1 10 1v3H2z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="item_shoe">One left shoe</span></button>
+    <button type="button" class="prop" data-prop="homepage"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8 M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="item_homepage">Someone's homepage</span></button>
+    <button type="button" class="prop" data-prop="semicolon"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="2.4" fill="currentColor"/><path d="M13 12c1 3-1 5-3 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="item_semicolon">A missing semicolon</span></button>
+    <button type="button" class="prop" data-prop="map"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l6 2 6-2 4 2v12l-6 2-6-2-4-2z M10 7v12 M16 5v12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="item_map">A map home</span></button>
+    <button type="button" class="prop" data-prop="parcel"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="item_parcel">An unclaimed parcel</span></button>
+  </div>
+  <p class="proptag" id="propTag"></p>
+</section>
+
+<section class="windows" id="wayhome" aria-labelledby="winH">
+  <h2 id="winH" data-i18n="winTitle">The way home — three windows</h2>
+  <div class="winrow">
+    <a class="win" href="/">
+      <span class="wno" data-i18n="win1no">Window 1</span>
+      <span class="wname" data-i18n="d_home">Home</span>
+      <span class="wnote" data-i18n="win1note">Start again at the front door.</span>
+    </a>
+    <a class="win" href="/help">
+      <span class="wno" data-i18n="win2no">Window 2</span>
+      <span class="wname" data-i18n="d_help">Help &amp; answers</span>
+      <span class="wnote" data-i18n="win2note">Guides, answers and the site search.</span>
+    </a>
+    <a class="win" href="/contact">
+      <span class="wno" data-i18n="win3no">Window 3</span>
+      <span class="wname" data-i18n="d_contact">Write to us</span>
+      <span class="wnote" data-i18n="win3note">Tell a human the link was broken.</span>
+    </a>
+  </div>
+</section>
+
+<div class="offline" id="offlineBox" role="alert" data-i18n="offlineText">The post office is offline — but this form still works. The shelves, the search and the way home are all here.</div>
+
+<section class="drawer" id="drawer" aria-labelledby="drawerH">
+  <h2 id="drawerH" data-i18n="drawerTitle">Staff only — the back drawer</h2>
+  <p data-i18n="drawerText">You found the clerk's secret stash: one spare stamp, a biscuit from 2019, and this note — thank you for poking around. Curious visitors are our favourite kind.</p>
+  <p><a class="btn plain" href="/blog" data-i18n="drawerLink">Read the post office diary (the blog)</a></p>
+</section>
+</main>
+
+<footer class="sign">
+  <p class="big" data-i18n="footerBig">Little Lost Post</p>
+  <p data-i18n="footerNote">Wrong addresses happen. We deliver you home anyway. · Form 404, filed with care.</p>
+</footer>
+
+</div>
+<div class="live" id="live" aria-live="polite" role="status"></div>
+
+<script>
+'use strict';
+/* ============ destinations: the shelves of real pages ============ */
+var DESTS = [
+  { id:'home',    path:'/',        kw:['home','index','main','start','front','door','homepage','घर','मुख्य','होम'] },
+  { id:'about',   path:'/about',   kw:['about','us','company','team','story','बारे','हमारे'] },
+  { id:'contact', path:'/contact', kw:['contact','email','write','reach','phone','संपर्क','लिखें'] },
+  { id:'blog',    path:'/blog',    kw:['blog','news','post','posts','article','articles','diary','ब्लॉग','खबर'] },
+  { id:'pricing', path:'/pricing', kw:['pricing','price','prices','cost','plans','plan','fees','दाम','कीमत','मूल्य'] },
+  { id:'login',   path:'/login',   kw:['login','signin','sign','account','log','लॉगिन','खाता'] },
+  { id:'help',    path:'/help',    kw:['help','support','faq','guide','answers','search','मदद','सहायता','प्रश्न'] }
+];
+var PROPS = {
+  umbrella:  { note:'note_umbrella' },
+  shoe:      { note:'note_shoe' },
+  homepage:  { note:'note_homepage', dest:'home' },
+  semicolon: { note:'note_semicolon' },
+  map:       { note:'note_map', dest:'help' },
+  parcel:    { note:'note_parcel' }
+};
+</script>
+<script>
+'use strict';
+/* ============ language: every visible string, EN + HI ============ */
+var STR = {
+en:{
+  skip:'Skip to the way home',
+  branch:'Clover Lane Branch · Est. 1995 · Open all hours',
+  masthead:'The Little Lost Post',
+  tagline:'We look after letters — and visitors — that arrive at the wrong address.',
+  langBtnNote:'/ switch language',
+  soundLabel:'Sound', soundOff:'OFF', soundOn:'ON',
+  lampLabel:'Lamp', lampDay:'Day shift', lampNight:'Night shift',
+  officialLabel:'Official mode', printLink:'Print this form',
+  pencil1:'— every letter is checked twice. yours was checked three times. still lost. sorry.',
+  formLabel:'Form 404 · Report of one lost letter', formDept:'Dept. of Undelivered Things',
+  h1:'This letter came to the wrong address.',
+  happened:'The page you asked for is not at this address. It may have moved, been renamed, or never lived here at all. Nothing is broken — the letter is simply lost, and finding lost things is our whole job.',
+  addrLabel:'Address written on the envelope',
+  stampText:'Found — Return to Sender',
+  flapBtn:'Lift the envelope flap',
+  letterBody:'Dear visitor, you followed a link and it brought you here instead. That happens to the best letters. Below, our counter staff will help you work out where this letter was really going — and the windows at the bottom will take you home. Keep the ticket. Everyone likes the ticket.',
+  stampSmall:'Checked · No such address',
+  guessTitle:'Our best guess:',
+  guessPrefix:'this letter was probably meant for',
+  guessBtn:'Deliver it there',
+  officialText:'The address you entered does not exist on this site. Use the search below or the links at the bottom of this page to continue.',
+  pencil2:'staff note: the back drawer opens with ↑ ↑ ↓ ↓ ← → ← → B A. do not tell the pigeons.',
+  counterTitle:'At the counter',
+  counterSub:'Take a ticket, ring the bell, and our clerk will point you the right way.',
+  ticketBtn:'Take a ticket', bellBtn:'Ring the bell',
+  clerkWho:'The clerk says',
+  clerkDefault:'Morning. Lost a letter? Tell the shelves what you were looking for, or take a ticket and I will sort you out.',
+  clerkTicket:'Good. Hold on to that ticket. When you are ready, press “Claim your way home” and I will stamp your letter myself.',
+  clerkBellGuess:'Ding. My guess is on the letter above — the green note. Or use Window 1 below and start fresh.',
+  clerkBellTicket:'Ding. Ticket holders: press “Claim your way home” on your ticket and I will stamp the letter.',
+  clerkBellPlain:'Ding. Quickest way out: the three windows below. Window 1 takes you straight home.',
+  ticketTitle:'Your claim ticket', claimBtn:'Claim your way home', claimDone:'Take me home',
+  searchTitle:'Search the shelves',
+  searchSub:'Type what you were looking for. We will check every shelf and label what we find.',
+  searchLabel:'What were you looking for?', searchPh:'Try: prices, help, blog…', searchBtn:'Check the shelves',
+  searchNone:'Nothing on the shelves matches that. The full shelf list is below — one of these is probably home.',
+  searchFound:'On the shelves, we found:',
+  item_umbrella:'One umbrella', item_shoe:'One left shoe', item_homepage:"Someone's homepage",
+  item_semicolon:'A missing semicolon', item_map:'A map home', item_parcel:'An unclaimed parcel',
+  note_umbrella:'Tag № 041: one umbrella, claimed by the rain three times. Not a page — but the shelf is proud of it.',
+  note_shoe:'Tag № 042: one left shoe. Its right partner is still out there, on some other lost page.',
+  note_homepage:"Tag № 043: someone's homepage, slightly used. This one is real —",
+  note_semicolon:'Tag № 044: a missing semicolon. A programmer somewhere is still looking for it. It lives here now.',
+  note_map:'Tag № 045: a map home, folded twice. The help desk drew it —',
+  note_parcel:'Tag № 046: an unclaimed parcel. It hums quietly on Tuesdays. We do not open it.',
+  tagLink:'take me there',
+  winTitle:'The way home — three windows',
+  win1no:'Window 1', win2no:'Window 2', win3no:'Window 3',
+  win1note:'Start again at the front door.', win2note:'Guides, answers and the site search.', win3note:'Tell a human the link was broken.',
+  d_home:'Home', d_about:'About us', d_contact:'Write to us', d_blog:'Blog',
+  d_pricing:'Pricing', d_login:'Log in', d_help:'Help & answers',
+  offlineText:'The post office is offline — but this form still works. The shelves, the search and the way home are all here.',
+  drawerTitle:'Staff only — the back drawer',
+  drawerText:"You found the clerk's secret stash: one spare stamp, a biscuit from 2019, and this note — thank you for poking around. Curious visitors are our favourite kind.",
+  drawerLink:'Read the post office diary (the blog)',
+  footerBig:'Little Lost Post',
+  footerNote:'Wrong addresses happen. We deliver you home anyway. · Form 404, filed with care.',
+  aTicket:'Your ticket is printed. Number', aBell:'The clerk has been summoned.',
+  aStamp:'Stamped: found — return to sender. Your way home is ready.',
+  aLang:'Language changed to English.', aDrawer:'The staff drawer is open.',
+  aOfficialOn:'Official mode on. Plain and helpful, no jokes.', aOfficialOff:'Official mode off. The jokes are back.',
+  aNight:'Night shift. The lamp is on.', aDay:'Day shift. Office hours.',
+  aSoundOn:'Sound on.', aSoundOff:'Sound off.',
+  aFlap:'The envelope is open.', aSearch:'shelves checked.',
+  ticketWord:'Ticket'
+},
+hi:{
+  skip:'घर के रास्ते पर सीधे जाएँ',
+  branch:'क्लोवर लेन शाखा · स्था. 1995 · हर समय खुला',
+  masthead:'छोटा खोया डाकघर',
+  tagline:'हम उन चिट्ठियों — और मेहमानों — का ख्याल रखते हैं जो गलत पते पर आ जाते हैं।',
+  langBtnNote:'/ भाषा बदलें',
+  soundLabel:'आवाज़', soundOff:'बंद', soundOn:'चालू',
+  lampLabel:'लैम्प', lampDay:'दिन की पाली', lampNight:'रात की पाली',
+  officialLabel:'आधिकारिक मोड', printLink:'यह फ़ॉर्म छापें',
+  pencil1:'— हर चिट्ठी दो बार जाँची जाती है। आपकी तीन बार जाँची गई। फिर भी खो गई। माफ़ कीजिए।',
+  formLabel:'फ़ॉर्म 404 · एक खोई चिट्ठी की रिपोर्ट', formDept:'न पहुँची चीज़ों का विभाग',
+  h1:'यह चिट्ठी गलत पते पर आ गई है।',
+  happened:'जो पेज आपने माँगा था, वह इस पते पर नहीं है। हो सकता है वह कहीं और चला गया हो, उसका नाम बदल गया हो, या वह यहाँ कभी रहा ही न हो। कुछ टूटा नहीं है — चिट्ठी बस खो गई है, और खोई चीज़ें ढूँढना ही हमारा काम है।',
+  addrLabel:'लिफ़ाफ़े पर लिखा पता',
+  stampText:'मिल गया — भेजने वाले को वापस',
+  flapBtn:'लिफ़ाफ़े का ढक्कन उठाएँ',
+  letterBody:'प्रिय मेहमान, आप एक लिंक के पीछे-पीछे यहाँ आ गए। बेहतरीन चिट्ठियों के साथ भी ऐसा होता है। नीचे हमारे काउंटर कर्मचारी बताएँगे कि यह चिट्ठी असल में जा कहाँ रही थी — और नीचे की खिड़कियाँ आपको घर पहुँचा देंगी। टिकट सँभालकर रखें। टिकट सबको पसंद आता है।',
+  stampSmall:'जाँचा गया · ऐसा कोई पता नहीं',
+  guessTitle:'हमारा सबसे अच्छा अनुमान:',
+  guessPrefix:'यह चिट्ठी शायद इसके लिए थी —',
+  guessBtn:'इसे वहाँ पहुँचाएँ',
+  officialText:'जो पता आपने डाला है, वह इस साइट पर मौजूद नहीं है। आगे बढ़ने के लिए नीचे दी गई खोज या इस पेज के नीचे के लिंक इस्तेमाल करें।',
+  pencil2:'कर्मचारी टिप्पणी: पिछली दराज़ ↑ ↑ ↓ ↓ ← → ← → B A से खुलती है। कबूतरों को मत बताना।',
+  counterTitle:'काउंटर पर',
+  counterSub:'टिकट लें, घंटी बजाएँ, और हमारा क्लर्क आपको सही रास्ता दिखा देगा।',
+  ticketBtn:'टिकट लें', bellBtn:'घंटी बजाएँ',
+  clerkWho:'क्लर्क कहता है',
+  clerkDefault:'नमस्ते। चिट्ठी खो गई? अलमारियों को बताइए आप क्या ढूँढ रहे थे, या टिकट लीजिए — मैं सब ठीक कर दूँगा।',
+  clerkTicket:'बढ़िया। टिकट सँभालकर रखें। जब तैयार हों, “घर का रास्ता लें” दबाएँ — मैं खुद आपकी चिट्ठी पर मोहर लगाऊँगा।',
+  clerkBellGuess:'टिन-टिन। मेरा अनुमान ऊपर चिट्ठी पर हरी पर्ची में है। या नीचे खिड़की 1 से नए सिरे से शुरू करें।',
+  clerkBellTicket:'टिन-टिन। टिकट वालों के लिए: अपने टिकट पर “घर का रास्ता लें” दबाएँ, मैं चिट्ठी पर मोहर लगा दूँगा।',
+  clerkBellPlain:'टिन-टिन। सबसे तेज़ रास्ता: नीचे की तीन खिड़कियाँ। खिड़की 1 सीधे घर ले जाती है।',
+  ticketTitle:'आपका दावा टिकट', claimBtn:'घर का रास्ता लें', claimDone:'मुझे घर ले चलो',
+  searchTitle:'अलमारियों में खोजें',
+  searchSub:'बताइए आप क्या ढूँढ रहे थे। हम हर अलमारी जाँचकर बताएँगे कि क्या मिला।',
+  searchLabel:'आप क्या ढूँढ रहे थे?', searchPh:'लिखें: दाम, मदद, ब्लॉग…', searchBtn:'अलमारियाँ जाँचें',
+  searchNone:'अलमारियों पर इससे मेल खाता कुछ नहीं मिला। नीचे पूरी सूची है — इनमें से एक ज़रूर घर होगा।',
+  searchFound:'अलमारियों पर हमें मिला:',
+  item_umbrella:'एक छाता', item_shoe:'एक बायाँ जूता', item_homepage:'किसी का होमपेज',
+  item_semicolon:'एक गुम सेमीकोलन', item_map:'घर का नक्शा', item_parcel:'एक लावारिस पार्सल',
+  note_umbrella:'टैग № 041: एक छाता, बारिश ने तीन बार दावा किया। यह पेज नहीं है — पर अलमारी को इस पर गर्व है।',
+  note_shoe:'टैग № 042: एक बायाँ जूता। इसका दायाँ साथी अभी भी बाहर है, किसी और खोए पेज पर।',
+  note_homepage:'टैग № 043: किसी का होमपेज, हल्का-सा इस्तेमाल किया हुआ। यह वाला असली है —',
+  note_semicolon:'टैग № 044: एक गुम सेमीकोलन। कोई प्रोग्रामर अभी भी इसे ढूँढ रहा है। अब यह यहीं रहता है।',
+  note_map:'टैग № 045: घर का नक्शा, दो बार मुड़ा हुआ। मदद डेस्क ने बनाया था —',
+  note_parcel:'टैग № 046: एक लावारिस पार्सल। मंगलवार को यह धीरे-धीरे गुनगुनाता है। हम इसे नहीं खोलते।',
+  tagLink:'मुझे वहाँ ले चलो',
+  winTitle:'घर का रास्ता — तीन खिड़कियाँ',
+  win1no:'खिड़की 1', win2no:'खिड़की 2', win3no:'खिड़की 3',
+  win1note:'मुख्य दरवाज़े से फिर शुरू करें।', win2note:'गाइड, जवाब और साइट की खोज।', win3note:'किसी इंसान को बताएँ कि लिंक टूटा था।',
+  d_home:'होम', d_about:'हमारे बारे में', d_contact:'हमें लिखें', d_blog:'ब्लॉग',
+  d_pricing:'दाम', d_login:'लॉग इन', d_help:'मदद और जवाब',
+  offlineText:'डाकघर ऑफ़लाइन है — पर यह फ़ॉर्म फिर भी काम करता है। अलमारियाँ, खोज और घर का रास्ता — सब यहीं हैं।',
+  drawerTitle:'केवल कर्मचारी — पिछली दराज़',
+  drawerText:'आपको क्लर्क की गुप्त जमा-पूँजी मिल गई: एक अतिरिक्त मोहर, 2019 का एक बिस्कुट, और यह पर्ची — इधर-उधर झाँकने के लिए धन्यवाद। जिज्ञासु मेहमान हमारे सबसे पसंदीदा होते हैं।',
+  drawerLink:'डाकघर की डायरी पढ़ें (ब्लॉग)',
+  footerBig:'छोटा खोया डाकघर',
+  footerNote:'गलत पते होते रहते हैं। हम फिर भी आपको घर पहुँचा देते हैं। · फ़ॉर्म 404, प्यार से भरा गया।',
+  aTicket:'आपका टिकट छप गया है। नंबर', aBell:'क्लर्क को बुला लिया गया है।',
+  aStamp:'मोहर लग गई: मिल गया — भेजने वाले को वापस। घर का रास्ता तैयार है।',
+  aLang:'भाषा हिंदी में बदल गई है।', aDrawer:'कर्मचारियों की दराज़ खुल गई है।',
+  aOfficialOn:'आधिकारिक मोड चालू। सीधा और मददगार, कोई मज़ाक नहीं।', aOfficialOff:'आधिकारिक मोड बंद। मज़ाक वापस आ गया।',
+  aNight:'रात की पाली। लैम्प जल गया है।', aDay:'दिन की पाली। दफ़्तर का समय।',
+  aSoundOn:'आवाज़ चालू।', aSoundOff:'आवाज़ बंद।',
+  aFlap:'लिफ़ाफ़ा खुल गया है।', aSearch:'अलमारियाँ जाँच ली गईं।',
+  ticketWord:'टिकट'
+}};
+var lang = 'en';
+function S(k){ return STR[lang][k] || STR.en[k] || k; }
+function destName(id){ return S('d_' + id); }
+function destById(id){ for (var i=0;i<DESTS.length;i++) if (DESTS[i].id===id) return DESTS[i]; return DESTS[0]; }
+
+/* ============ helpers ============ */
+var $ = function(id){ return document.getElementById(id); };
+function announce(msg){ $('live').textContent = ''; setTimeout(function(){ $('live').textContent = msg; }, 30); }
+var soundOn = false, actx = null;
+function tone(freq, dur, type, delay){
+  if (!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    var t = actx.currentTime + (delay || 0);
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.03);
+  }catch(e){ /* sound is a garnish */ }
+}
+function ding(){ tone(1318, .35, 'sine', 0); tone(1760, .5, 'sine', .07); }
+function thud(){ tone(140, .16, 'triangle', 0); tone(90, .22, 'sine', .02); }
+function pop(freq){ tone(freq || 620, .09, 'sine', 0); }
+
+/* ============ the address on the envelope ============ */
+var fullAddr = location.pathname + location.search + location.hash;
+$('addrOut').textContent = fullAddr;
+
+/* ============ best guess ============ */
+function lev(a, b){
+  var m = a.length, n = b.length, i, j, row = [], prev, tmp;
+  for (j = 0; j <= n; j++) row[j] = j;
+  for (i = 1; i <= m; i++){
+    prev = row[0]; row[0] = i;
+    for (j = 1; j <= n; j++){
+      tmp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j-1] + 1, prev + (a[i-1] === b[j-1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return row[n];
+}
+function scoreDest(tokens, d){
+  var best = 0, i, j, t, k;
+  for (i = 0; i < tokens.length; i++){
+    t = tokens[i]; if (!t) continue;
+    if (t === d.id) best = Math.max(best, 5);
+    for (j = 0; j < d.kw.length; j++){
+      k = d.kw[j];
+      if (t === k) best = Math.max(best, 4);
+      else if (t.length >= 3 && (t.indexOf(k) === 0 || k.indexOf(t) === 0)) best = Math.max(best, 3);
+      else if (t.length >= 4 && lev(t, k) <= 1) best = Math.max(best, 2);
+    }
+  }
+  return best;
+}
+function tokensOf(str){
+  return (str || '').toLowerCase().split(/[^a-z0-9\u0900-\u097F]+/).filter(function(w){ return w.length > 1; });
+}
+var guessDest = null;
+(function(){
+  var toks = tokensOf(location.pathname);
+  var bestScore = 0;
+  DESTS.forEach(function(d){ var s = scoreDest(toks, d); if (s > bestScore){ bestScore = s; guessDest = d; } });
+  if (bestScore < 2) guessDest = null;
+  renderGuess();
+})();
+function renderGuess(){
+  var box = $('guessBox');
+  if (!guessDest){ box.hidden = true; return; }
+  box.hidden = false;
+  $('guessText').textContent = S('guessPrefix') + ' ' + destName(guessDest.id) + ' (' + guessDest.path + ').';
+  $('guessLink').setAttribute('href', guessDest.path);
+}
+
+/* ============ envelope flap ============ */
+$('flapBtn').addEventListener('click', function(){
+  var body = $('letterBody'), open = body.hidden;
+  body.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  if (open){ pop(520); announce(S('aFlap')); }
+});
+
+/* ============ counter: ticket, bell, stamp ============ */
+var hasTicket = false;
+function pathHash(){
+  var h = 0; for (var i = 0; i < fullAddr.length; i++){ h = (h * 31 + fullAddr.charCodeAt(i)) >>> 0; }
+  return 100 + (h % 900);
+}
+$('ticketBtn').addEventListener('click', function(){
+  hasTicket = true;
+  $('ticketNo').textContent = '№ ' + pathHash();
+  $('ticketUrl').textContent = S('ticketWord') + ' · ' + fullAddr;
+  $('ticketBox').classList.add('on');
+  $('clerkText').textContent = S('clerkTicket');
+  pop(700); announce(S('aTicket') + ' ' + pathHash() + '.');
+});
+$('bellBtn').addEventListener('click', function(){
+  ding();
+  if (guessDest) $('clerkText').textContent = S('clerkBellGuess');
+  else if (hasTicket) $('clerkText').textContent = S('clerkBellTicket');
+  else $('clerkText').textContent = S('clerkBellPlain');
+  announce(S('aBell'));
+});
+$('claimBtn').addEventListener('click', function(){
+  $('bigStamp').classList.add('on');
+  var card = $('letterCard');
+  card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  thud();
+  this.hidden = true;
+  var home = $('claimHome'); home.hidden = false; home.focus();
+  announce(S('aStamp'));
+});
+
+/* ============ search the shelves ============ */
+function renderResults(list, none){
+  var ul = $('results'); ul.innerHTML = '';
+  if (none){
+    var li = document.createElement('li');
+    li.className = 'none'; li.textContent = S('searchNone');
+    ul.appendChild(li);
+  }
+  list.forEach(function(d){
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = d.path; a.textContent = destName(d.id) + '  ·  ' + d.path;
+    li.appendChild(a); ul.appendChild(li);
+  });
+}
+$('searchForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var q = $('searchInput').value;
+  var toks = tokensOf(q);
+  var hits = DESTS.filter(function(d){ return scoreDest(toks, d) >= 2; });
+  if (hits.length){ renderResults(hits, false); announce(hits.length + ' · ' + S('aSearch')); }
+  else { renderResults(DESTS, true); announce(S('aSearch')); }
+  pop(560);
+});
+
+/* ============ shelf props ============ */
+document.querySelectorAll('.prop').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var p = PROPS[this.getAttribute('data-prop')];
+    var tag = $('propTag');
+    tag.textContent = S(p.note) + ' ';
+    if (p.dest){
+      var a = document.createElement('a');
+      a.href = destById(p.dest).path;
+      a.textContent = S('tagLink') + ' →';
+      tag.appendChild(a);
+    }
+    tag.classList.add('on');
+    pop(480);
+  });
+});
+
+/* ============ control bar ============ */
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = (l === 'hi' ? 'hi' : 'en');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (STR[l][k]) el.textContent = STR[l][k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    var k = el.getAttribute('data-i18n-ph');
+    if (STR[l][k]) el.setAttribute('placeholder', STR[l][k]);
+  });
+  $('langBtn').setAttribute('aria-pressed', String(l === 'hi'));
+  renderGuess();
+  if (hasTicket) $('ticketUrl').textContent = S('ticketWord') + ' · ' + fullAddr;
+  announce(S('aLang'));
+}
+$('langBtn').addEventListener('click', function(){ setLang(lang === 'en' ? 'hi' : 'en'); pop(600); });
+$('soundBtn').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.setAttribute('aria-pressed', String(soundOn));
+  $('soundState').textContent = S(soundOn ? 'soundOn' : 'soundOff');
+  announce(S(soundOn ? 'aSoundOn' : 'aSoundOff'));
+  if (soundOn) pop(760);
+});
+$('lampBtn').addEventListener('click', function(){
+  var night = document.body.classList.toggle('night');
+  this.setAttribute('aria-pressed', String(night));
+  $('lampState').textContent = S(night ? 'lampNight' : 'lampDay');
+  announce(S(night ? 'aNight' : 'aDay'));
+});
+$('officialBtn').addEventListener('click', function(){
+  var on = document.body.classList.toggle('official');
+  this.setAttribute('aria-pressed', String(on));
+  announce(S(on ? 'aOfficialOn' : 'aOfficialOff'));
+});
+$('printBtn').addEventListener('click', function(){ window.print(); });
+
+/* ============ offline notice ============ */
+function setOfflineUI(){
+  $('offlineBox').classList.toggle('on', !navigator.onLine);
+}
+window.addEventListener('offline', setOfflineUI);
+window.addEventListener('online', setOfflineUI);
+setOfflineUI();
+
+/* ============ Konami: the staff drawer ============ */
+var KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
+var kbuf = [];
+window.addEventListener('keydown', function(e){
+  if (e.repeat) return;
+  if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
+  kbuf.push(e.code);
+  if (kbuf.length > KONAMI.length) kbuf.shift();
+  var ok = KONAMI.every(function(k, i){ return kbuf[i] === k; });
+  if (ok){
+    kbuf = [];
+    $('drawer').classList.add('on');
+    tone(392, .1, 'sine', 0); tone(523, .1, 'sine', .08); tone(784, .16, 'sine', .16);
+    announce(S('aDrawer'));
+  }
+});
+
+/* ============ service worker (offline side quest) ============ */
+if ('serviceWorker' in navigator){
+  try{
+    var seg = location.pathname.split('/').filter(Boolean)[0];
+    var base = seg ? '/' + seg + '/' : '/';
+    navigator.serviceWorker.register(base + 'sw.js').catch(function(){});
+  }catch(e){ /* the page works without it */ }
+}
+</script>
+</body>
+</html>
