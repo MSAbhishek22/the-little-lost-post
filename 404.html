@@ -304,6 +304,9 @@ button, a, .prop, .win{ transition:transform .15s ease, background-color .15s ea
   .counter, footer.sign{ background:#fff; color:#000; border-color:#000; }
   .counter .sub, footer.sign p{ color:#333; }
 }
+.howwork{ margin:1.1rem auto 0; max-width:36rem; }
+.howlist{ list-style:none; margin:.35rem 0 0; padding:0; text-align:left; }
+.howlist li{ margin:.3rem 0; line-height:1.45; }
 </style>
 </head>
 <body>
@@ -429,6 +432,17 @@ button, a, .prop, .win{ transition:transform .15s ease, background-color .15s ea
   </div>
 </section>
 
+<section class="howwork" id="howwork" aria-labelledby="howH">
+  <h2 id="howH" data-i18n="howTitle">How this office works</h2>
+  <ul class="howlist">
+    <li><strong data-i18n="how1a">Read the envelope</strong> <span data-i18n="how1b">— it shows the address that was asked for, and our best guess at the right one.</span></li>
+    <li><strong data-i18n="how2a">Take a ticket, ring the bell</strong> <span data-i18n="how2b">— the clerk sorts you out, and the ticket claims your way home.</span></li>
+    <li><strong data-i18n="how3a">Search the shelves</strong> <span data-i18n="how3b">— type what you were looking for; every shelf is checked and labelled.</span></li>
+    <li><strong data-i18n="how4a">Lift the flap</strong> <span data-i18n="how4b">— and stamp the letter found, ready to go back to its sender.</span></li>
+    <li><strong data-i18n="how5a">Pick a window</strong> <span data-i18n="how5b">— home, help and answers, or a letter to a human. Three ways out, all above.</span></li>
+  </ul>
+</section>
+
 <div class="offline" id="offlineBox" role="alert" data-i18n="offlineText">The post office is offline — but this form still works. The shelves, the search and the way home are all here.</div>
 
 <section class="drawer" id="drawer" aria-labelledby="drawerH">
@@ -441,6 +455,7 @@ button, a, .prop, .win{ transition:transform .15s ease, background-color .15s ea
 <footer class="sign">
   <p class="big" data-i18n="footerBig">Little Lost Post</p>
   <p data-i18n="footerNote">Wrong addresses happen. We deliver you home anyway. · Form 404, filed with care.</p>
+  <p data-i18n="credits">Made by Abhiverse for the 404 Hackathon. One HTML file — every stamp, sound and shelf made in code; this page loads nothing from anywhere else.</p>
 </footer>
 
 </div>
@@ -529,6 +544,18 @@ en:{
   drawerLink:'Read the post office diary (the blog)',
   footerBig:'Little Lost Post',
   footerNote:'Wrong addresses happen. We deliver you home anyway. · Form 404, filed with care.',
+  howTitle:'How this office works',
+  how1a:'Read the envelope',
+  how1b:'— it shows the address that was asked for, and our best guess at the right one.',
+  how2a:'Take a ticket, ring the bell',
+  how2b:'— the clerk sorts you out, and the ticket claims your way home.',
+  how3a:'Search the shelves',
+  how3b:'— type what you were looking for; every shelf is checked and labelled.',
+  how4a:'Lift the flap',
+  how4b:'— and stamp the letter found, ready to go back to its sender.',
+  how5a:'Pick a window',
+  how5b:'— home, help and answers, or a letter to a human. Three ways out, all above.',
+  credits:'Made by Abhiverse for the 404 Hackathon. One HTML file — every stamp, sound and shelf made in code; this page loads nothing from anywhere else.',
   aTicket:'Your ticket is printed. Number', aBell:'The clerk has been summoned.',
   aStamp:'Stamped: found — return to sender. Your way home is ready.',
   aLang:'Language changed to English.', aDrawer:'The staff drawer is open.',
@@ -596,6 +623,18 @@ hi:{
   drawerLink:'डाकघर की डायरी पढ़ें (ब्लॉग)',
   footerBig:'छोटा खोया डाकघर',
   footerNote:'गलत पते होते रहते हैं। हम फिर भी आपको घर पहुँचा देते हैं। · फ़ॉर्म 404, प्यार से भरा गया।',
+  howTitle:'यह दफ़्तर कैसे काम करता है',
+  how1a:'लिफ़ाफ़ा पढ़ें',
+  how1b:'— उस पर माँगा गया पता लिखा है, और सही पते का हमारा सबसे अच्छा अनुमान।',
+  how2a:'टिकट लें, घंटी बजाएँ',
+  how2b:'— क्लर्क आपकी मदद करेगा, और टिकट से आप घर का रास्ता माँग सकते हैं।',
+  how3a:'शेल्फ़ें खोजें',
+  how3b:'— जो ढूँढ रहे थे, वह लिखें; हर शेल्फ़ जाँची जाएगी और लेबल लगेगा।',
+  how4a:'फ्लैप उठाएँ',
+  how4b:'— और चिट्ठी पर मिली की मुहर लगाएँ, भेजने वाले को वापस जाने के लिए तैयार।',
+  how5a:'एक खिड़की चुनें',
+  how5b:'— घर, मदद व जवाब, या किसी इंसान को चिट्ठी। तीन रास्ते, सब ऊपर।',
+  credits:'404 हैकाथॉन के लिए अभिवर्स द्वारा निर्मित। एक ही HTML फ़ाइल — हर मुहर, आवाज़ और शेल्फ़ कोड में बनी है; यह पेज बाहर से कुछ भी लोड नहीं करता।',
   aTicket:'आपका टिकट छप गया है। नंबर', aBell:'क्लर्क को बुला लिया गया है।',
   aStamp:'मोहर लग गई: मिल गया — भेजने वाले को वापस। घर का रास्ता तैयार है।',
   aLang:'भाषा हिंदी में बदल गई है।', aDrawer:'कर्मचारियों की दराज़ खुल गई है।',
